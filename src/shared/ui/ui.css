@@ -87,3 +87,22 @@
   .ui-tabs { width: 100%; }
   .ui-tabs__tab { flex: 1; padding-inline: var(--space-2); }
 }
+
+.ui-alert {
+  padding: var(--space-3) var(--space-4);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-3);
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  background: var(--color-surface-subtle);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+}
+.ui-alert strong { display: block; margin-bottom: var(--space-1); color: var(--color-text-strong); }
+.ui-alert--info { color: var(--color-text); border-color: color-mix(in srgb, var(--color-info-500) 30%, var(--color-border)); background: color-mix(in srgb, var(--color-info-500) 8%, var(--color-surface)); }
+.ui-alert--info > svg { color: var(--color-info-500); }
+.ui-alert--success { color: var(--color-success-text); border-color: color-mix(in srgb, var(--color-success-500) 30%, var(--color-border)); background: var(--color-success-soft); }
+.ui-alert--error { color: var(--color-danger-text); border-color: color-mix(in srgb, var(--color-danger) 30%, var(--color-border)); background: var(--color-danger-soft); }

@@ -1,0 +1,3 @@
+.not-found-page { width: min(100% - var(--space-5), 34rem); min-height: 100svh; margin-inline: auto; display: grid; place-content: center; justify-items: center; gap: var(--space-6); background: var(--color-background); }
+.not-found-page > .ui-card { width: 100%; }.not-found-page__code { color: var(--color-primary); font-size: var(--font-size-sm); font-weight: var(--font-weight-bold); }.not-found-page__action { padding: 0 var(--space-6) var(--space-8); display: flex; justify-content: center; }.not-found-page__action .ui-button { text-decoration: none; }
+

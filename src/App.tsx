@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react'
-import { Badge, Button, Card, EmptyState, Icon, IconButton, Input, Progress, Select, Skeleton, Tabs } from './shared/ui'
+import { Badge, BrandLogo, Button, Card, EmptyState, Icon, IconButton, Input, Progress, Select, Skeleton, Tabs } from './shared/ui'
+import { CategoryBarChart, ChartCard, DonutChart, TrendChart } from './shared/ui/Charts'
 import { ThemeToggle } from './shared/theme/ThemeToggle'
 import { useTheme } from './shared/theme/useTheme'
 import './App.css'
@@ -10,6 +11,24 @@ const tabs = [
   { id: 'year', label: 'Este año' },
 ]
 
+const categoryData = [
+  { name: 'Alimentación', value: 120000 },
+  { name: 'Vivienda', value: 100000 },
+  { name: 'Transporte', value: 65000 },
+  { name: 'Ocio', value: 42000 },
+  { name: 'Hormiga', value: 35420 },
+]
+
+const trendData = [
+  { label: '1 Ago', value: 12500 },
+  { label: '5 Ago', value: 48000 },
+  { label: '10 Ago', value: 96000 },
+  { label: '15 Ago', value: 172000 },
+  { label: '20 Ago', value: 254000 },
+  { label: '25 Ago', value: 348000 },
+  { label: 'Hoy', value: 425350 },
+]
+
 function App() {
   const [activeTab, setActiveTab] = useState('month')
   const { theme, toggleTheme } = useTheme()
@@ -17,7 +36,7 @@ function App() {
     <div className="showcase">
       <header className="showcase__header">
         <div className="showcase__header-inner">
-          <div className="brand"><span className="brand__mark"><Icon name="wallet" size={20} /></span>Fluxo</div>
+          <BrandLogo size="sm" />
           <div className="showcase__header-actions">
             <Badge tone="primary">Design system · v0.2</Badge>
             <ThemeToggle onToggle={toggleTheme} theme={theme} />
@@ -44,6 +63,42 @@ function App() {
               <div className="swatch" style={{ '--swatch': 'var(--color-neutral-900)' } as CSSProperties}>Neutral 900</div>
             </div>
           </Card>
+
+          <Card className="showcase__section showcase__section--wide" padding="lg">
+            <h2>Marca</h2>
+            <p className="showcase__section-description">Variantes oficiales con selección automática según el tema.</p>
+            <div className="showcase__brand-grid">
+              <div className="showcase__brand-sample showcase__brand-sample--light">
+                <BrandLogo size="md" variant="black" />
+                <span>Sobre superficie clara</span>
+              </div>
+              <div className="showcase__brand-sample showcase__brand-sample--dark">
+                <BrandLogo size="md" variant="white" />
+                <span>Sobre superficie oscura</span>
+              </div>
+            </div>
+          </Card>
+
+          <section className="showcase__section showcase__section--wide showcase__charts-section">
+            <div className="showcase__section-heading">
+              <div>
+                <h2>Visualización de datos</h2>
+                <p className="showcase__section-description">Gráficos Recharts conectados a los tokens, formatos y estados del sistema.</p>
+              </div>
+              <Badge tone="primary">Recharts</Badge>
+            </div>
+            <div className="showcase__charts-grid">
+              <ChartCard description="¿Dónde se está yendo tu dinero?" title="Gastos por categoría">
+                <DonutChart ariaLabel="Distribución de gastos por categoría" data={categoryData} centerLabel="Gastado" />
+              </ChartCard>
+              <ChartCard description="Acumulado durante agosto" title="Evolución del gasto">
+                <TrendChart ariaLabel="Evolución acumulada del gasto durante agosto" data={trendData} />
+              </ChartCard>
+              <ChartCard className="showcase__chart-wide" description="Comparación rápida de las categorías principales" title="Categorías principales">
+                <CategoryBarChart ariaLabel="Comparación del gasto entre categorías" data={categoryData.slice(0, 4)} />
+              </ChartCard>
+            </div>
+          </section>
 
           <Card className="showcase__section" padding="lg">
             <h2>Acciones</h2><p className="showcase__section-description">Jerarquías claras para cada tipo de decisión.</p>

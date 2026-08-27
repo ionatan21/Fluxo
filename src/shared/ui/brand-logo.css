@@ -1,0 +1,35 @@
+.ui-brand-logo {
+  --brand-logo-width: 9rem;
+  --brand-logo-height: 6rem;
+  width: var(--brand-logo-width);
+  height: var(--brand-logo-height);
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  overflow: hidden;
+}
+
+.ui-brand-logo--sm { --brand-logo-width: 5.25rem; --brand-logo-height: 3.5rem; }
+.ui-brand-logo--md { --brand-logo-width: 9rem; --brand-logo-height: 6rem; }
+.ui-brand-logo--lg { --brand-logo-width: 13.5rem; --brand-logo-height: 9rem; }
+
+.ui-brand-logo__image {
+  width: 100%;
+  height: 100%;
+  grid-area: 1 / 1;
+  object-fit: contain;
+  transition: opacity var(--duration-normal) var(--ease-standard);
+}
+
+.ui-brand-logo__image--black { transform: scale(1.16); }
+.ui-brand-logo__image--white { display: none; }
+
+.dark .ui-brand-logo--auto .ui-brand-logo__image--black { display: none; }
+.dark .ui-brand-logo--auto .ui-brand-logo__image--white { display: block; }
+.ui-brand-logo--black .ui-brand-logo__image--white { display: none; }
+.ui-brand-logo--white .ui-brand-logo__image--black { display: none; }
+.ui-brand-logo--white .ui-brand-logo__image--white { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-brand-logo__image { transition: none; }
+}

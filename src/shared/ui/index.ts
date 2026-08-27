@@ -1,4 +1,6 @@
 export * from './Badge'
+export * from './Alert'
+export * from './BrandLogo'
 export * from './Button'
 export * from './Card'
 export * from './Feedback'
@@ -7,4 +9,3 @@ export * from './Icon'
 export * from './IconButton'
 export * from './Progress'
 export * from './Tabs'
-
