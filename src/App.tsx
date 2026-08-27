@@ -1,5 +1,7 @@
 import { useState, type CSSProperties } from 'react'
 import { Badge, Button, Card, EmptyState, Icon, IconButton, Input, Progress, Select, Skeleton, Tabs } from './shared/ui'
+import { ThemeToggle } from './shared/theme/ThemeToggle'
+import { useTheme } from './shared/theme/useTheme'
 import './App.css'
 
 const tabs = [
@@ -10,12 +12,16 @@ const tabs = [
 
 function App() {
   const [activeTab, setActiveTab] = useState('month')
+  const { theme, toggleTheme } = useTheme()
   return (
     <div className="showcase">
       <header className="showcase__header">
         <div className="showcase__header-inner">
           <div className="brand"><span className="brand__mark"><Icon name="wallet" size={20} /></span>Fluxo</div>
-          <Badge tone="primary">Design system · v0.1</Badge>
+          <div className="showcase__header-actions">
+            <Badge tone="primary">Design system · v0.2</Badge>
+            <ThemeToggle onToggle={toggleTheme} theme={theme} />
+          </div>
         </div>
       </header>
 
